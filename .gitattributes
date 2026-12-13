@@ -1,0 +1,12 @@
+# normaliza fim de linha: LF em tudo (scripts precisam de LF para rodar no Linux/CI)
+* text=auto eol=lf
+
+*.sh      text eol=lf
+*.py      text eol=lf
+*.yaml    text eol=lf
+*.yml     text eol=lf
+*.txt     text eol=lf
+*.nft     text eol=lf
+*.rsc     text eol=lf
+*.ps1     text eol=crlf
+*.md      text eol=lf
