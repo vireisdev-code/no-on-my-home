@@ -1,0 +1,44 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'      # segunda-feira 06:00 UTC: revisão semanal
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: validar data/*.yaml
+        run: python3 tools/check.py
+
+      - name: listas e formatos em dia
+        run: |
+          python3 tools/build.py
+          if ! git diff --quiet; then
+            echo "::error::lists/ ou formats/ desatualizados. Rode 'python3 tools/build.py' e commite."
+            git diff --stat
+            exit 1
+          fi
+          python3 tools/build.py --check
+
+      - name: sintaxe dos scripts gerados
+        run: |
+          for f in formats/iptables.sh formats/ipset.sh formats/ufw.sh formats/android.sh android/apply.sh; do
+            bash -n "$f" || { echo "::error::sintaxe invalida em $f"; exit 1; }
+          done
+
+      - name: sanidade dos dominios e IPs
+        run: |
+          echo "IPs: $(grep -vc '^#' lists/ips.txt) | CIDRs: $(grep -vc '^#' lists/cidrs.txt) | dominios: $(grep -vc '^#' lists/domains.txt)"
+          grep -v '^#' lists/ips.txt | grep -vq '^#' || true
+          test "$(grep -v '^#' lists/ips.txt | sort -u | wc -l)" = "$(grep -vc '^#' lists/ips.txt)"
+          test "$(grep -v '^#' lists/domains.txt | sort -u | wc -l)" = "$(grep -vc '^#' lists/domains.txt)"

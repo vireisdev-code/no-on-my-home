@@ -1,0 +1,44 @@
+gerado por tools/build.py — NAO EDITE A MAO (edite data/entries.yaml)
+category | value | org/asn | service | evidence
+backend     | 47.251.105.207                           | Alibaba Cloud - US AS45102         | netservice: business.dnsyc.top (2a resolucao)        | resolvido de business.dnsyc.top as 21:43 de 2026-12-12 (Alibaba Cloud)
+backend     | 47.251.5.25                              | Alibaba Cloud - US AS45102         | dnsyc.top (dominio raiz)                             | resolvido de dnsyc.top
+backend     | 47.251.54.180                            | Alibaba Cloud - US AS45102         | com.android.domain: d.rdnss.cloud                    | resolvido de d.rdnss.cloud / rdnss.cloud
+backend     | 47.251.69.129                            | Alibaba Cloud - US AS45102         | netservice: heartbeat.dnsyc.top                      | resolvido de heartbeat.dnsyc.top
+backend     | 47.88.27.122                             | Alibaba.com LLC AS45102            | netservice: CONFIG_DOMAINNAME=business.dnsyc.top     | resolvido de business.dnsyc.top (Alibaba Cloud)
+backend     | api-v1.pixelmind.vip                     |                                    | androidsub.processes                                 | string no APK empacotado com Jiagu
+backend     | aqdne.aybksd136.com                      |                                    | titan.edgewise                                       | lista dynamic_url_TERMUX
+backend     | business.dnsyc.top                       |                                    | netservice                                           | CONFIG_DOMAINNAME / CONFIG_TEST_DOMAINNAME
+backend     | d.rdnss.cloud                            |                                    | com.android.domain                                   | CONFIG_DOMAINNAME
+backend     | dnsyc.top                                |                                    | netservice                                           | dominio raiz dos dois acima
+backend     | heartbeat.dnsyc.top                      |                                    | netservice                                           | CONFIG_HEARTBEAT_DOMAINNAME
+backend     | l-agent.me                               |                                    | androidsub.processes                                 | dominio raiz
+backend     | pabcq.anuytzc.xyz                        |                                    | titan.edgewise                                       | lista dynamic_url_TERMUX
+backend     | perr.l-agent.me                          |                                    | androidsub.processes                                 | banco mainp.db: vpn_api_perr_success
+backend     | poaladn.87huy5aycx.shop                  |                                    | titan.edgewise                                       | lista dynamic_url_TERMUX
+backend     | rdnss.cloud                              |                                    | com.android.domain                                   | dominio raiz
+backend     | zvxcfda.13kmajs6kjjpw.life               |                                    | titan.edgewise                                       | lista dynamic_url_TERMUX
+payload     | 135.148.233.189                          | OVH US LLC AS16276                 | domain: netservice 3.5.1 / 3.6.0 e BackUp 2.0        | http://135.148.233.189:38513/ib01/ (OVH US)
+payload     | 40.160.11.26                             | OVH US LLC AS16276                 | netservice: SettingAssistant / Domain / BackUp APKs  | http://40.160.11.26:38513/ib01/ (3 tarefas)
+payload     | 40.160.50.86                             | OVH US LLC AS16276                 | netservice tarefa 691: http://40.160.50.86:38513/ib0 | URL da tarefa que instalou o ZAPPtv (OVH US)
+payload     | file.tickvid.com                         |                                    | lssa.service                                         | http://file.tickvid.com/push/*.apk
+proxy-relay | 101.47.136.26                            | Shanghai Great Wall Broadband Netw | core.rss (SDK szbx)                                  | ESTAB :32870 -> 101.47.136.26:180
+proxy-relay | 103.247.20.0/24                          |                                    | downloadprocess                                      | ESTAB :42904 -> 103.247.20.x:19000
+proxy-relay | 107.151.196.0/23                         |                                    | downloadprocess / streamdaemon                       | ESTAB :42202 -> 107.151.196/197.x:701-702 (Zenlayer/VpsQuan)
+proxy-relay | 117.55.199.202                           | Wijnand Schouten AS207551          | titan.edgewise: client-arm32-0307-ak                 | ESTAB :51614 -> 117.55.199.202:41001 (PTR *.dcent.nl)
+proxy-relay | 128.14.216.0/24                          |                                    | androidsub.processes (l-agent VPN)                   | ESTAB :34902 -> 128.14.216.x:9919 (Zenlayer)
+proxy-relay | 145.223.161.51                           | Royal FloraHolland AS150436        | core.rss (SDK szbx)                                  | ESTAB :60138 -> 145.223.161.51:152
+proxy-relay | 150.109.14.11                            | Aceville Pte.ltd AS132203          | core.rss (SDK szbx)                                  | ESTAB :57070 -> 150.109.14.11:170
+proxy-relay | 208.92.158.20                            | Communications AS14371             | core.rss (SDK szbx)                                  | ESTAB :43520 -> 208.92.158.20:443
+proxy-relay | 43.102.213.84                            | Alibaba.com LLC AS45102            | core.rss (SDK szbx)                                  | ESTAB :37206 -> 43.102.213.84:151
+proxy-relay | 43.102.227.139                           | Alibaba.com LLC AS45102            | core.rss (SDK szbx)                                  | ESTAB :37644 -> 43.102.227.139:145
+proxy-relay | 43.102.25.44                             | Alibaba.com LLC AS45102            | core.rss (SDK szbx)                                  | ESTAB :48762 -> 43.102.25.44:160
+proxy-relay | 43.102.3.250                             | Alibaba.com LLC AS45102            | core.rss (SDK szbx)                                  | ESTAB :37592 -> 43.102.3.250:110
+proxy-relay | 43.116.106.73                            | Alibaba.com LLC AS45102            | core.rss (SDK szbx)                                  | ESTAB 192.168.101.17:33852 -> 43.116.106.73:156 (PID 4512)
+proxy-relay | 43.116.44.83                             | Alibaba.com Singapore E-Commerce P | core.rss (SDK szbx)                                  | ESTAB :56964 -> 43.116.44.83:119
+proxy-relay | 43.116.69.52                             | Alibaba.com LLC AS45102            | core.rss (SDK szbx)                                  | ESTAB :49104 -> 43.116.69.52:149
+proxy-relay | 43.116.71.191                            | Alibaba.com LLC AS45102            | core.rss (SDK szbx)                                  | ESTAB :41548 -> 43.116.71.191:182
+proxy-relay | 43.117.144.161                           | Alibaba.com LLC AS45102            | core.rss (SDK szbx)                                  | ESTAB :34630 -> 43.117.144.161:166
+proxy-relay | 43.159.147.245                           | Tencent Cloud Computing AS132203   | core.rss (SDK szbx)                                  | ESTAB :38394 -> :123 e :46812 -> :209
+proxy-relay | 43.173.109.64                            | Tencent Cloud Computing (Beijing)  | core.rss (SDK szbx)                                  | ESTAB :58998 -> 43.173.109.64:176
+proxy-relay | pcdn.titannet.io                         |                                    | titan.edgewise                                       | resolve para edge CloudFront (108.158.147.x) - bloquear por dominio
+proxy-relay | titannet.io                              |                                    | titan.edgewise                                       | dominio raiz da Titan Network

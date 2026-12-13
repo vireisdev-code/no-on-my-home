@@ -1,0 +1,6 @@
+# gerado por tools/build.py — NAO EDITE A MAO (edite data/entries.yaml)
+# ATENCAO: faixas grandes de cloud (Alibaba/Tencent). Podem derrubar servicos
+# legitimos hospedados neles (CDN, APIs). Use so se souber o que esta fazendo.
+103.247.20.0/24
+107.151.196.0/23
+128.14.216.0/24

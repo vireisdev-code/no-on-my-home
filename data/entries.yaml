@@ -1,0 +1,437 @@
+# no-on-my-home — base curada (fonte da verdade)
+# Gerado/validado por tools/build.py. Formato: ver tools/enrich.py.
+# confidence: high = observado em conexão/DNS nesta captura; medium = string de app/APK;
+# category: backend | payload | proxy-relay | telemetry
+entries:
+  - value: 47.88.27.122
+    type: ipv4
+    category: backend
+    org: "Alibaba.com LLC"
+    asn: AS45102
+    country: US
+    hosting: true
+    service: "netservice: CONFIG_DOMAINNAME=business.dnsyc.top"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "resolvido de business.dnsyc.top (Alibaba Cloud)"
+    source: docs/CASO-MCD-123.md
+  - value: 47.251.69.129
+    type: ipv4
+    category: backend
+    org: "Alibaba Cloud - US"
+    asn: AS45102
+    country: US
+    hosting: true
+    service: "netservice: heartbeat.dnsyc.top"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "resolvido de heartbeat.dnsyc.top"
+    source: docs/CASO-MCD-123.md
+  - value: 47.251.54.180
+    type: ipv4
+    category: backend
+    org: "Alibaba Cloud - US"
+    asn: AS45102
+    country: US
+    hosting: true
+    service: "com.android.domain: d.rdnss.cloud"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "resolvido de d.rdnss.cloud / rdnss.cloud"
+    source: docs/CASO-MCD-123.md
+  - value: 47.251.5.25
+    type: ipv4
+    category: backend
+    org: "Alibaba Cloud - US"
+    asn: AS45102
+    country: US
+    hosting: true
+    service: "dnsyc.top (dominio raiz)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "resolvido de dnsyc.top"
+    source: docs/CASO-MCD-123.md
+  - value: 40.160.50.86
+    type: ipv4
+    category: payload
+    org: "OVH US LLC"
+    asn: AS16276
+    country: US
+    hosting: true
+    service: "netservice tarefa 691: http://40.160.50.86:38513/ib01/zapptv-*.apk"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "URL da tarefa que instalou o ZAPPtv (OVH US)"
+    source: docs/CASO-MCD-123.md
+  - value: 40.160.11.26
+    type: ipv4
+    category: payload
+    org: "OVH US LLC"
+    asn: AS16276
+    country: US
+    hosting: true
+    service: "netservice: SettingAssistant / Domain / BackUp APKs"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "http://40.160.11.26:38513/ib01/ (3 tarefas)"
+    source: docs/CASO-MCD-123.md
+  - value: 135.148.233.189
+    type: ipv4
+    category: payload
+    org: "OVH US LLC"
+    asn: AS16276
+    country: US
+    hosting: true
+    service: "domain: netservice 3.5.1 / 3.6.0 e BackUp 2.0"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "http://135.148.233.189:38513/ib01/ (OVH US)"
+    source: docs/CASO-MCD-123.md
+  - value: 43.116.106.73
+    type: ipv4
+    category: proxy-relay
+    org: "Alibaba.com LLC"
+    asn: AS45102
+    country: SG
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB 192.168.101.17:33852 -> 43.116.106.73:156 (PID 4512)"
+    source: docs/CASO-MCD-123.md
+  - value: 43.116.71.191
+    type: ipv4
+    category: proxy-relay
+    org: "Alibaba.com LLC"
+    asn: AS45102
+    country: SG
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :41548 -> 43.116.71.191:182"
+    source: docs/CASO-MCD-123.md
+  - value: 43.116.69.52
+    type: ipv4
+    category: proxy-relay
+    org: "Alibaba.com LLC"
+    asn: AS45102
+    country: SG
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :49104 -> 43.116.69.52:149"
+    source: docs/CASO-MCD-123.md
+  - value: 43.116.44.83
+    type: ipv4
+    category: proxy-relay
+    org: "Alibaba.com Singapore E-Commerce Private Limited"
+    asn: AS45102
+    country: US
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :56964 -> 43.116.44.83:119"
+    source: docs/CASO-MCD-123.md
+  - value: 43.117.144.161
+    type: ipv4
+    category: proxy-relay
+    org: "Alibaba.com LLC"
+    asn: AS45102
+    country: HK
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :34630 -> 43.117.144.161:166"
+    source: docs/CASO-MCD-123.md
+  - value: 43.159.147.245
+    type: ipv4
+    category: proxy-relay
+    org: "Tencent Cloud Computing"
+    asn: AS132203
+    country: US
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :38394 -> :123 e :46812 -> :209"
+    source: docs/CASO-MCD-123.md
+  - value: 43.173.109.64
+    type: ipv4
+    category: proxy-relay
+    org: "Tencent Cloud Computing (Beijing) Co., Ltd"
+    asn: AS132203
+    country: US
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :58998 -> 43.173.109.64:176"
+    source: docs/CASO-MCD-123.md
+  - value: 43.102.227.139
+    type: ipv4
+    category: proxy-relay
+    org: "Alibaba.com LLC"
+    asn: AS45102
+    country: HK
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :37644 -> 43.102.227.139:145"
+    source: docs/CASO-MCD-123.md
+  - value: 43.102.3.250
+    type: ipv4
+    category: proxy-relay
+    org: "Alibaba.com LLC"
+    asn: AS45102
+    country: HK
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :37592 -> 43.102.3.250:110"
+    source: docs/CASO-MCD-123.md
+  - value: 43.102.213.84
+    type: ipv4
+    category: proxy-relay
+    org: "Alibaba.com LLC"
+    asn: AS45102
+    country: SG
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :37206 -> 43.102.213.84:151"
+    source: docs/CASO-MCD-123.md
+  - value: 43.102.25.44
+    type: ipv4
+    category: proxy-relay
+    org: "Alibaba.com LLC"
+    asn: AS45102
+    country: HK
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :48762 -> 43.102.25.44:160"
+    source: docs/CASO-MCD-123.md
+  - value: 101.47.136.26
+    type: ipv4
+    category: proxy-relay
+    org: "Shanghai Great Wall Broadband Network Service Co., Ltd."
+    asn: AS150436
+    country: SG
+    hosting: false
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :32870 -> 101.47.136.26:180"
+    source: docs/CASO-MCD-123.md
+  - value: 145.223.161.51
+    type: ipv4
+    category: proxy-relay
+    org: "Royal FloraHolland"
+    asn: AS150436
+    country: SG
+    hosting: false
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :60138 -> 145.223.161.51:152"
+    source: docs/CASO-MCD-123.md
+  - value: 150.109.14.11
+    type: ipv4
+    category: proxy-relay
+    org: "Aceville Pte.ltd"
+    asn: AS132203
+    country: SG
+    hosting: true
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :57070 -> 150.109.14.11:170"
+    source: docs/CASO-MCD-123.md
+  - value: 208.92.158.20
+    type: ipv4
+    category: proxy-relay
+    org: "Communications"
+    asn: AS14371
+    country: US
+    hosting: false
+    service: "core.rss (SDK szbx)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :43520 -> 208.92.158.20:443"
+    source: docs/CASO-MCD-123.md
+  - value: 117.55.199.202
+    type: ipv4
+    category: proxy-relay
+    org: "Wijnand Schouten"
+    asn: AS207551
+    country: NL
+    hosting: false
+    service: "titan.edgewise: client-arm32-0307-ak"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :51614 -> 117.55.199.202:41001 (PTR *.dcent.nl)"
+    source: docs/CASO-MCD-123.md
+  - value: 128.14.216.0/24
+    type: cidr
+    category: proxy-relay
+    service: "androidsub.processes (l-agent VPN)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :34902 -> 128.14.216.x:9919 (Zenlayer)"
+    source: docs/CASO-MCD-123.md
+  - value: 107.151.196.0/23
+    type: cidr
+    category: proxy-relay
+    service: "downloadprocess / streamdaemon"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :42202 -> 107.151.196/197.x:701-702 (Zenlayer/VpsQuan)"
+    source: docs/CASO-MCD-123.md
+  - value: 103.247.20.0/24
+    type: cidr
+    category: proxy-relay
+    service: "downloadprocess"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "ESTAB :42904 -> 103.247.20.x:19000"
+    source: docs/CASO-MCD-123.md
+  - value: business.dnsyc.top
+    type: domain
+    category: backend
+    service: "netservice"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "CONFIG_DOMAINNAME / CONFIG_TEST_DOMAINNAME"
+    source: docs/CASO-MCD-123.md
+  - value: heartbeat.dnsyc.top
+    type: domain
+    category: backend
+    service: "netservice"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "CONFIG_HEARTBEAT_DOMAINNAME"
+    source: docs/CASO-MCD-123.md
+  - value: dnsyc.top
+    type: domain
+    category: backend
+    service: "netservice"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "dominio raiz dos dois acima"
+    source: docs/CASO-MCD-123.md
+  - value: d.rdnss.cloud
+    type: domain
+    category: backend
+    service: "com.android.domain"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "CONFIG_DOMAINNAME"
+    source: docs/CASO-MCD-123.md
+  - value: rdnss.cloud
+    type: domain
+    category: backend
+    service: "com.android.domain"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "dominio raiz"
+    source: docs/CASO-MCD-123.md
+  - value: file.tickvid.com
+    type: domain
+    category: payload
+    service: "lssa.service"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "http://file.tickvid.com/push/*.apk"
+    source: docs/CASO-MCD-123.md
+  - value: api-v1.pixelmind.vip
+    type: domain
+    category: backend
+    service: "androidsub.processes"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "string no APK empacotado com Jiagu"
+    source: docs/CASO-MCD-123.md
+  - value: perr.l-agent.me
+    type: domain
+    category: backend
+    service: "androidsub.processes"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "banco mainp.db: vpn_api_perr_success"
+    source: docs/CASO-MCD-123.md
+  - value: l-agent.me
+    type: domain
+    category: backend
+    service: "androidsub.processes"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "dominio raiz"
+    source: docs/CASO-MCD-123.md
+  - value: pcdn.titannet.io
+    type: domain
+    category: proxy-relay
+    service: "titan.edgewise"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "resolve para edge CloudFront (108.158.147.x) - bloquear por dominio"
+    source: docs/CASO-MCD-123.md
+  - value: titannet.io
+    type: domain
+    category: proxy-relay
+    service: "titan.edgewise"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "dominio raiz da Titan Network"
+    source: docs/CASO-MCD-123.md
+  - value: aqdne.aybksd136.com
+    type: domain
+    category: backend
+    service: "titan.edgewise"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "lista dynamic_url_TERMUX"
+    source: docs/CASO-MCD-123.md
+  - value: pabcq.anuytzc.xyz
+    type: domain
+    category: backend
+    service: "titan.edgewise"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "lista dynamic_url_TERMUX"
+    source: docs/CASO-MCD-123.md
+  - value: poaladn.87huy5aycx.shop
+    type: domain
+    category: backend
+    service: "titan.edgewise"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "lista dynamic_url_TERMUX"
+    source: docs/CASO-MCD-123.md
+  - value: zvxcfda.13kmajs6kjjpw.life
+    type: domain
+    category: backend
+    service: "titan.edgewise"
+    confidence: medium
+    first_seen: 2026-12-12
+    evidence: "lista dynamic_url_TERMUX"
+    source: docs/CASO-MCD-123.md
+  - value: 47.251.105.207
+    type: ipv4
+    category: backend
+    org: "Alibaba Cloud - US"
+    asn: AS45102
+    country: US
+    hosting: true
+    service: "netservice: business.dnsyc.top (2a resolucao)"
+    confidence: high
+    first_seen: 2026-12-12
+    evidence: "resolvido de business.dnsyc.top as 21:43 de 2026-12-12 (Alibaba Cloud)"
+    source: docs/CASO-MCD-123.md

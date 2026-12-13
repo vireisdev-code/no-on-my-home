@@ -1,0 +1,17 @@
+gerado por tools/build.py — NAO EDITE A MAO (edite data/entries.yaml)
+formato hosts: cole em /etc/hosts, no AdGuard Home (filtro) ou no Pi-hole
+0.0.0.0 api-v1.pixelmind.vip
+0.0.0.0 aqdne.aybksd136.com
+0.0.0.0 business.dnsyc.top
+0.0.0.0 d.rdnss.cloud
+0.0.0.0 dnsyc.top
+0.0.0.0 file.tickvid.com
+0.0.0.0 heartbeat.dnsyc.top
+0.0.0.0 l-agent.me
+0.0.0.0 pabcq.anuytzc.xyz
+0.0.0.0 pcdn.titannet.io
+0.0.0.0 perr.l-agent.me
+0.0.0.0 poaladn.87huy5aycx.shop
+0.0.0.0 rdnss.cloud
+0.0.0.0 titannet.io
+0.0.0.0 zvxcfda.13kmajs6kjjpw.life

@@ -1,0 +1,17 @@
+# gerado por tools/build.py — NAO EDITE A MAO (edite data/entries.yaml)
+# dominios — 15 entradas
+api-v1.pixelmind.vip
+aqdne.aybksd136.com
+business.dnsyc.top
+d.rdnss.cloud
+dnsyc.top
+file.tickvid.com
+heartbeat.dnsyc.top
+l-agent.me
+pabcq.anuytzc.xyz
+pcdn.titannet.io
+perr.l-agent.me
+poaladn.87huy5aycx.shop
+rdnss.cloud
+titannet.io
+zvxcfda.13kmajs6kjjpw.life

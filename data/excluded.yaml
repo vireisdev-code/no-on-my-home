@@ -1,0 +1,27 @@
+# Avaliados e deliberadamente NAO bloqueados (evita quebrar servicos legitimos).
+# Mantido aqui para que ninguem "descubra" esses IPs de novo e os adicione por engano.
+excluded:
+  - value: 104.21.82.57
+    org: "Cloudflare, Inc. (AS13335)"
+    reason: "CDN compartilhada: o SDK szbx conectava nela, mas bloquear derruba milhares de sites"
+  - value: 23.39.220.3
+    org: "Akamai Technologies (AS20940)"
+    reason: "CDN: usado pelo downloadprocess, porem e borda de CDN multi-cliente"
+  - value: 34.117.59.81
+    org: "Google LLC / Google Cloud (AS396982)"
+    reason: "cloud compartilhada (Google); bloquear afeta Play Services"
+  - value: 108.158.147.46
+    org: "Amazon CloudFront (AS16509)"
+    reason: "edge do CloudFront para onde pcdn.titannet.io resolve; bloquear a faixa derruba outros sites -> use bloqueio por dominio"
+  - value: 188.40.99.22
+    org: "Hetzner Online GmbH (AS24940)"
+    reason: "api.open-meteo.com (clima do Free My TV) — servico legitimo do proprio app"
+  - value: 94.140.14.14
+    org: "AdGuard Software Ltd (AS212772)"
+    reason: "resolvedor DoT que a TV usa (private_dns_specifier=dns.adguard.com)"
+  - value: 94.140.15.15
+    org: "AdGuard Software Ltd (AS212772)"
+    reason: "resolvedor DoT secundario do AdGuard"
+  - value: 1.1.1.1
+    org: "Cloudflare (APNIC 1.1.1.1)"
+    reason: "DNS publico; o binario bn8_latest usava DoT nele, mas bloquear quebra resolucao de fallback"

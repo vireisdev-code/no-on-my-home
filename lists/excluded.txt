@@ -1,0 +1,11 @@
+gerado por tools/build.py — NAO EDITE A MAO (edite data/entries.yaml)
+Avaliados e NAO incluidos (falsos positivos classicos)
+
+1.1.1.1                Cloudflare (APNIC 1.1.1.1)                     DNS publico; o binario bn8_latest usava DoT nele, mas bloquear quebra resolucao de fallback
+104.21.82.57           Cloudflare, Inc. (AS13335)                     CDN compartilhada: o SDK szbx conectava nela, mas bloquear derruba milhares de sites
+108.158.147.46         Amazon CloudFront (AS16509)                    edge do CloudFront para onde pcdn.titannet.io resolve; bloquear a faixa derruba outros sites -> use bloqueio por dominio
+188.40.99.22           Hetzner Online GmbH (AS24940)                  api.open-meteo.com (clima do Free My TV) — servico legitimo do proprio app
+23.39.220.3            Akamai Technologies (AS20940)                  CDN: usado pelo downloadprocess, porem e borda de CDN multi-cliente
+34.117.59.81           Google LLC / Google Cloud (AS396982)           cloud compartilhada (Google); bloquear afeta Play Services
+94.140.14.14           AdGuard Software Ltd (AS212772)                resolvedor DoT que a TV usa (private_dns_specifier=dns.adguard.com)
+94.140.15.15           AdGuard Software Ltd (AS212772)                resolvedor DoT secundario do AdGuard

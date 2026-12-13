@@ -1,0 +1,41 @@
+gerado por tools/build.py — NAO EDITE A MAO (edite data/entries.yaml)
+Pi-hole: adlists > colar as linhas de dominio (formato hosts)
+0.0.0.0 api-v1.pixelmind.vip
+0.0.0.0 aqdne.aybksd136.com
+0.0.0.0 business.dnsyc.top
+0.0.0.0 d.rdnss.cloud
+0.0.0.0 dnsyc.top
+0.0.0.0 file.tickvid.com
+0.0.0.0 heartbeat.dnsyc.top
+0.0.0.0 l-agent.me
+0.0.0.0 pabcq.anuytzc.xyz
+0.0.0.0 pcdn.titannet.io
+0.0.0.0 perr.l-agent.me
+0.0.0.0 poaladn.87huy5aycx.shop
+0.0.0.0 rdnss.cloud
+0.0.0.0 titannet.io
+0.0.0.0 zvxcfda.13kmajs6kjjpw.life
+101.47.136.26
+117.55.199.202
+135.148.233.189
+145.223.161.51
+150.109.14.11
+208.92.158.20
+40.160.11.26
+40.160.50.86
+43.102.213.84
+43.102.227.139
+43.102.25.44
+43.102.3.250
+43.116.106.73
+43.116.44.83
+43.116.69.52
+43.116.71.191
+43.117.144.161
+43.159.147.245
+43.173.109.64
+47.251.105.207
+47.251.5.25
+47.251.54.180
+47.251.69.129
+47.88.27.122
