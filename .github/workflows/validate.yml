@@ -32,7 +32,7 @@ jobs:
 
       - name: sintaxe dos scripts gerados
         run: |
-          for f in formats/iptables.sh formats/ipset.sh formats/ufw.sh formats/android.sh android/apply.sh; do
+          for f in formats/iptables.sh formats/ipset.sh formats/ufw.sh formats/android.sh android/apply.sh guard/build.sh; do
             bash -n "$f" || { echo "::error::sintaxe invalida em $f"; exit 1; }
           done
 
