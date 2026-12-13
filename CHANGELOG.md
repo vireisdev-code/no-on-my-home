@@ -3,6 +3,17 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versionamento semântico para a lista
 (MAJOR = mudança de critério/formato, MINOR = novas entradas/categorias, PATCH = correções).
 
+## [1.1.0] — 2026-12-12
+
+### Adicionado
+- **`guard/`** — NOMH Guard, APK (~21 KB) que baixa `lists/` deste repositório e aplica no `iptables`
+  do próprio aparelho: sincroniza a cada hora (JobScheduler persistido), reaplica no boot
+  (`BootReceiver`) e grava `status.txt` com o SHA-256 da lista aplicada.
+  Passa pelo `adbd` local porque `no_new_privs` impede apps de usar `su` direto.
+  Testado em campo: 27 destinos, regras voltam sozinhas após reboot, adição/remoção de entrada
+  no repositório se propaga no ciclo seguinte.
+- `docs/METODOLOGIA.md`: nota sobre quem consome a lista (DNS, roteador, agente no aparelho).
+
 ## [1.0.0] — 2026-12-12
 
 Primeira versão pública, derivada da auditoria do TV stick **MCD-123** (ver `docs/CASO-MCD-123.md`).

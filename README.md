@@ -69,6 +69,23 @@ Sem acesso ao roteador, a defesa possível é em três camadas: **desativar os a
 | Windows | [`formats/windows-firewall.ps1`](formats/windows-firewall.ps1) | PowerShell admin |
 | hosts | [`formats/hosts.txt`](formats/hosts.txt) | `/etc/hosts` (só domínios) |
 
+
+## Agente no aparelho (bloqueio que sobrevive a reboot e se auto-atualiza)
+
+Se você não tem acesso ao roteador, use o **[`guard/`](guard/README.md)**: um APK de ~21 KB que baixa
+`lists/` deste repositório, aplica no `iptables` do próprio Android, reaplica no boot e sincroniza a cada hora.
+
+```bash
+bash guard/build.sh                     # compila (JDK 17 + Android SDK)
+adb install -r guard/NomhGuard.apk
+adb shell am broadcast -n io.nomh.guard/.CmdReceiver -a io.nomh.guard.SYNC
+adb shell cat /sdcard/Android/data/io.nomh.guard/files/status.txt
+```
+
+Validado em campo: 27 destinos aplicados, regras voltam **sozinhas** após reboot (~50 s), e uma entrada
+adicionada/removida no repositório se propaga em um ciclo de sincronização. Detalhes, requisitos e limites
+em [`guard/README.md`](guard/README.md).
+
 ### Só quero o DNS (mais simples e cobre o mundo todo)
 
 O SDK precisa resolver o domínio de comando; sem resolução, ele morre. Use um resolvedor filtrado em **todas** as
@@ -110,6 +127,7 @@ no-on-my-home/
 │   ├── METODOLOGIA.md    como cada entrada é descoberta e aceita
 │   └── CASO-MCD-123.md   o caso real, com provas
 ├── android/              aplicar no próprio aparelho (via adb root)
+├── guard/                APK que aplica sozinho, sobrevive a reboot e se auto-atualiza
 └── .github/workflows/    validação automática a cada push
 ```
 

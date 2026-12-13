@@ -1,0 +1,4 @@
+# chave de assinatura (nunca versionar) e artefatos de build
+nomh.keystore
+build/
+*.apk
