@@ -3,6 +3,18 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versionamento semântico para a lista
 (MAJOR = mudança de critério/formato, MINOR = novas entradas/categorias, PATCH = correções).
 
+## [1.2.0] — 2026-12-12
+
+### Adicionado
+- **`docs/COMO-FUNCIONA.md`** — arquitetura completa (fonte da verdade → `tools/` → `formats/` → agente),
+  regras de projeto do guard (por que `adbd` local, por que lista vazia não altera nada, cadeia própria),
+  tabela "o que acontece em cada situação", custo e limites.
+- **`docs/REPLICAR-EM-OUTRO-APARELHO.md`** — playbook em 8 fases para qualquer aparelho: identificação,
+  acesso, auditoria com os **5 sinais de canal de abuso**, matriz de decisão (o que desativar e o que nunca
+  desativar), limpeza, DNS, bloqueio por IP, verificação com reboot, e como registrar a descoberta aqui.
+  Inclui anexo por tipo de aparelho (box aberto, Google TV certificado, Fire TV, projetor, celular) e
+  árvore de problemas.
+
 ## [1.1.0] — 2026-12-12
 
 ### Adicionado

@@ -9,6 +9,18 @@
 
 ---
 
+
+## Documentação
+
+| Documento | Para quê |
+|---|---|
+| [`docs/COMO-FUNCIONA.md`](docs/COMO-FUNCIONA.md) | arquitetura: fonte da verdade → gerador → formatos → agente no aparelho; como adicionar uma entrada; o que acontece em cada situação |
+| [`docs/REPLICAR-EM-OUTRO-APARELHO.md`](docs/REPLICAR-EM-OUTRO-APARELHO.md) | **playbook completo** para um aparelho novo: identificar, auditar (com os 5 sinais de abuso), decidir, limpar, DNS, bloquear, verificar e registrar |
+| [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md) | critérios de aceitação/exclusão de uma entrada e níveis de confiança |
+| [`docs/CASO-MCD-123.md`](docs/CASO-MCD-123.md) | o caso real que originou a lista, com provas (installer, MD5, netstat, bancos) |
+| [`guard/README.md`](guard/README.md) | o agente: requisitos, build, comandos, testes de campo e limites |
+| [`android/README.md`](android/README.md) | aplicar manualmente no aparelho (adb root) e a questão da persistência |
+
 ## O que é
 
 Uma lista **curada e auditável** — não um dump de feeds de terceiros. Cada entrada traz:
@@ -124,8 +136,10 @@ no-on-my-home/
 │   ├── check.py          valida schema/formato/duplicatas (roda no CI)
 │   └── enrich.py         IP -> YAML com ASN/dono/país (ip-api)
 ├── docs/
-│   ├── METODOLOGIA.md    como cada entrada é descoberta e aceita
-│   └── CASO-MCD-123.md   o caso real, com provas
+│   ├── COMO-FUNCIONA.md            arquitetura e ciclo de atualização
+│   ├── REPLICAR-EM-OUTRO-APARELHO.md  playbook para aparelho novo
+│   ├── METODOLOGIA.md              como cada entrada é descoberta e aceita
+│   └── CASO-MCD-123.md             o caso real, com provas
 ├── android/              aplicar no próprio aparelho (via adb root)
 ├── guard/                APK que aplica sozinho, sobrevive a reboot e se auto-atualiza
 └── .github/workflows/    validação automática a cada push
