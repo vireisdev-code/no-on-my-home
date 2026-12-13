@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-/** Tela minima: mostra o estado e tem um botao para sincronizar agora. */
+/** Tela minima: mostra o estado, quantas regras estao ativas e um botao para sincronizar. */
 public class MainActivity extends Activity {
     private TextView status;
 
@@ -59,14 +59,24 @@ public class MainActivity extends Activity {
         show();
     }
 
+    /** Estado + contagem de regras: a contagem abre socket, entao roda fora da thread da UI. */
     private void show() {
-        runOnUiThread(new Runnable() {
+        final String saida = Guard.status(this);
+        final String origem = Guard.base(this);
+        new Thread(new Runnable() {
             public void run() {
-                status.setText("estado: " + Guard.status(MainActivity.this)
-                        + "\n\norigem da lista: " + Guard.base(MainActivity.this)
-                        + "\nregras ativas agora: " + Guard.rulesCount(MainActivity.this)
-                        + "\n\no bloqueio e reaplicado no boot e a cada 1 hora.");
+                final int regras = Guard.rulesCount(MainActivity.this);
+                final String erro = Guard.LAST_ERROR;
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        status.setText("estado: " + saida
+                                + "\n\norigem da lista: " + origem
+                                + "\nregras ativas agora: " + regras
+                                + (erro.length() == 0 ? "" : "\n\naviso: " + erro)
+                                + "\n\no bloqueio e reaplicado no boot e a cada 1 hora.");
+                    }
+                });
             }
-        });
+        }, "nomh-ui-rules").start();
     }
 }

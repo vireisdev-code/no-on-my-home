@@ -6,8 +6,8 @@ import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.IOException;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -23,8 +23,12 @@ import java.util.regex.Pattern;
  * Baixa lists/ips.txt e lists/cidrs.txt do repositorio, monta um script sh e aplica com
  * `su 0 sh <script>` numa cadeia de iptables propria (NOMH) pendurada em OUTPUT e FORWARD.
  *
- * Idempotente: a cada execucao a cadeia e limpa e repovoada. Nunca mexe em regras do Android.
- * Em caso de download ruim/lista vazia, NAO altera as regras (o bloqueio anterior fica).
+ * A execucao como root passa pelo adbd local (127.0.0.1:5555): um app nao consegue chamar `su`
+ * direto porque o Android usa no_new_privs (o setuid do su e ignorado). O adbd roda como `shell`,
+ * e o shell pode `su 0`. Ver AdbLocal.
+ *
+ * Idempotente: a cada execucao a cadeia e limpa e repovoada; nunca mexe nas regras do Android.
+ * Download ruim ou lista vazia NAO altera as regras (o bloqueio anterior fica).
  */
 final class Guard {
     static final String TAG = "NomhGuard";
@@ -33,8 +37,12 @@ final class Guard {
     private static final String[] FILES = {"lists/ips.txt", "lists/cidrs.txt"};
     private static final Pattern TARGET = Pattern.compile("^(\\d{1,3}\\.){3}\\d{1,3}(/\\d{1,2})?$");
     private static final String[] SU = {"/system/xbin/su", "/system/bin/su", "su"};
+
     /** Porta do adbd local (o adbd roda como shell, que pode usar su 0). */
     static volatile int ADB_PORT = 5555;
+
+    /** Ultimo erro de consulta/aplicacao (diagnostico no log e na tela). */
+    static volatile String LAST_ERROR = "";
 
     private Guard() {
     }
@@ -128,27 +136,24 @@ final class Guard {
     }
 
     private static Result save(Context c, Result r, long t0) {
+        long ms = System.currentTimeMillis() - t0;
         SharedPreferences.Editor e = prefs(c).edit();
         e.putBoolean("ok", r.ok)
          .putString("msg", r.message)
          .putInt("rules", r.rules)
          .putLong("when", System.currentTimeMillis())
-         .putLong("ms", System.currentTimeMillis() - t0)
+         .putLong("ms", ms)
          .apply();
         Log.i(TAG, r.toString());
-        long ms = System.currentTimeMillis() - t0;
         String human = "ultima sync: " + new java.util.Date() + "\n"
                 + "resultado: " + r.toString() + "\n"
                 + "origem: " + base(c) + "\n"
                 + "sha da lista: " + prefs(c).getString("sha", "-") + "\n"
                 + "duracao: " + ms + " ms\n";
-        File dir = c.getExternalFilesDir(null);
-        if (dir != null) {
-            try {
-                if (!dir.exists()) dir.mkdirs();
-                write(new File(dir, "status.txt"), human);
-            } catch (Exception ignored) {
-            }
+        File dir = dir(c);
+        try {
+            write(new File(dir, "status.txt"), human);
+        } catch (Exception ignored) {
         }
         return r;
     }
@@ -166,8 +171,13 @@ final class Guard {
         try {
             File f = new File(dir(c), "count.sh");
             write(f, "#!/system/bin/sh\niptables -w -S " + CHAIN + " 2>/dev/null | wc -l\n");
-            return parseCount(runRoot(f.getAbsolutePath()));
+            String out = runRoot(f.getAbsolutePath());
+            int n = parseCount(out);
+            LAST_ERROR = (n == 0) ? ("consulta devolveu 0; saida=[" + out.trim() + "]") : "";
+            return n;
         } catch (Exception e) {
+            LAST_ERROR = "rulesCount: " + e;
+            Log.w(TAG, LAST_ERROR);
             return 0;
         }
     }
@@ -195,15 +205,14 @@ final class Guard {
      *
      * Caminho preferido: adbd local (127.0.0.1) -> `su 0 sh <script>`, porque o adbd roda como
      * `shell` e o `su` aceita shell. Um app nao consegue `su` direto (no_new_privs ignora o setuid).
-     * Fallback: exec direto de su (aparelhos onde o app e permitido).
+     * Fallback: execucao direta de su (aparelhos onde o app e permitido).
      */
     static String runRoot(String scriptPath) throws Exception {
-        String quoted = "'" + scriptPath.replace("'", "'\''") + "'";
         IOException adbFail = null;
         try {
             AdbLocal adb = AdbLocal.open(ADB_PORT, 3);
             try {
-                return adb.shell("su 0 sh " + quoted);
+                return adb.shell("su 0 sh '" + scriptPath.replace("'", "'\\''") + "'");
             } finally {
                 adb.close();
             }

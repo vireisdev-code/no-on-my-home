@@ -12,8 +12,10 @@ import android.util.Log;
  *   adb shell am broadcast -n io.nomh.guard/.CmdReceiver -a io.nomh.guard.STATUS
  *   adb shell am broadcast -n io.nomh.guard/.CmdReceiver -a io.nomh.guard.CONFIG --es base <url>
  *
- * O resultado aparece em: logcat -s NomhGuard  e em
- * /sdcard/Android/data/io.nomh.guard/files/status.txt
+ * Tudo que fala rede (download e consulta ao adbd local) roda em thread propria: o Android
+ * lanca NetworkOnMainThreadException se um socket for aberto na thread principal.
+ *
+ * Resultado em: logcat -s NomhGuard  e  /sdcard/Android/data/io.nomh.guard/files/status.txt
  */
 public class CmdReceiver extends BroadcastReceiver {
     @Override
@@ -33,12 +35,21 @@ public class CmdReceiver extends BroadcastReceiver {
             SyncJobService.syncNow(ctx);
             return;
         }
+
         if ("io.nomh.guard.STATUS".equals(action)) {
-            Log.i(Guard.TAG, "status: " + Guard.status(ctx)
-                    + " | origem=" + Guard.base(ctx)
-                    + " | regras agora=" + Guard.rulesCount(ctx));
+            final String saida = Guard.status(ctx);
+            final String origem = Guard.base(ctx);
+            new Thread(new Runnable() {
+                public void run() {
+                    int regras = Guard.rulesCount(ctx);
+                    Log.i(Guard.TAG, "status: " + saida + " | origem=" + origem
+                            + " | regras agora=" + regras
+                            + (Guard.LAST_ERROR.length() == 0 ? "" : " | aviso=" + Guard.LAST_ERROR));
+                }
+            }, "nomh-status").start();
             return;
         }
+
         // io.nomh.guard.SYNC (padrao)
         SyncJobService.schedulePeriodic(ctx);
         new Thread(new Runnable() {
